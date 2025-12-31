@@ -9,6 +9,7 @@ namespace NoteService.Services
         Task<NoteDto?> GetAsync(string id);
         Task<NoteDto> CreateAsync(CreateNoteDto dto, string clinicianId);
         Task<NoteDto?> UpdateAsync(string id, UpdateNoteDto dto);
+        Task UpdatePdfPathAsync(string noteId, string pdfPath);
         Task<bool> RemoveAsync(string id);
     }
 }

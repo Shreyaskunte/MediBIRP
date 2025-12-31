@@ -7,7 +7,7 @@ using System.Security.Claims;
 namespace NoteService.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/notes")]
     [Authorize] // Require JWT for all endpoints
     public class NotesController : ControllerBase
     {
@@ -34,6 +34,32 @@ namespace NoteService.Controllers
             var note = await _service.GetAsync(id);
             if (note is null) return NotFound();
             return Ok(note);
+        }
+
+        [AllowAnonymous]
+        [HttpGet("{id}/pdf")]
+        public async Task<IActionResult> GetNotePdf(
+            string id,
+            [FromServices] INoteService noteService,
+            [FromServices] IConfiguration config)
+        {
+            var note = await noteService.GetAsync(id);
+
+            if (note == null || string.IsNullOrEmpty(note.PdfPath))
+                return NotFound("PDF not available");
+
+            var pdfRoot = config["PdfSettings:PdfRootPath"];
+            if (string.IsNullOrEmpty(pdfRoot))
+                return StatusCode(500, "PDF root path not configured");
+
+            var fullPath = Path.Combine(pdfRoot, note.PdfPath);
+
+            if (!System.IO.File.Exists(fullPath))
+                return NotFound("PDF file missing");
+
+            var bytes = await System.IO.File.ReadAllBytesAsync(fullPath);
+
+            return File(bytes, "application/pdf");
         }
 
         // POST /api/notes

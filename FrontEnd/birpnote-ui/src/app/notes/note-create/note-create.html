@@ -1,0 +1,39 @@
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Create Clinical Note</h5>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="noteForm" (ngSubmit)="submit()">
+
+        <div class="mb-3">
+          <label class="form-label">Title</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="title">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Clinical Content</label>
+          <textarea
+            rows="6"
+            class="form-control"
+            formControlName="content"></textarea>
+        </div>
+
+        <button
+          class="btn btn-success"
+          [disabled]="submitting">
+          Save Note
+        </button>
+
+        <a class="btn btn-link ms-2" routerLink="/notes">
+          Cancel
+        </a>
+
+      </form>
+    </div>
+  </div>
+</div>

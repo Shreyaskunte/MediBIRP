@@ -1,0 +1,30 @@
+<div class="modal-header">
+  <h5 class="modal-title">Edit Note</h5>
+  <button class="btn-close" (click)="activeModal.dismiss()"></button>
+</div>
+
+<div class="modal-body">
+  <div class="mb-3">
+    <label class="form-label">Title</label>
+    <input class="form-control" [(ngModel)]="note.title">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Content</label>
+    <textarea rows="5" class="form-control"
+      [(ngModel)]="note.content"></textarea>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button class="btn btn-outline-secondary"
+          (click)="activeModal.dismiss()">
+    Cancel
+  </button>
+
+  <button class="btn btn-primary"
+          [disabled]="isSaving"
+          (click)="save()">
+    Update
+  </button>
+</div>

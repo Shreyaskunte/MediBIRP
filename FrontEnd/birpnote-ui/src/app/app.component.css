@@ -1,0 +1,23 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 30px;
+  background: #102027;
+  color: white;
+}
+
+.brand {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.links a {
+  margin-left: 20px;
+  cursor: pointer;
+  text-decoration: none;
+  color: #4dd0e1;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}

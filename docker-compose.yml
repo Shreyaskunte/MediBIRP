@@ -1,24 +1,63 @@
-version: '3.9'
 services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: medibirp-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmqctl", "status"]
+      interval: 5s
+      retries: 10
+      start_period: 10s
+
+  mongodb:
+    image: mongo:6
+    container_name: medibirp-mongodb
+    ports:
+      - "27017:27017"
+
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: medibirp-sqlserver
     environment:
-      - ACCEPT_EULA=Y
-      - SA_PASSWORD=password123
+      SA_PASSWORD: "YourStrong@Password1"
+      ACCEPT_EULA: "Y"
     ports:
       - "1433:1433"
-    volumes:
-      - sql_data:/var/opt/mssql
+
+  noteservice:
+    image: medibirp-noteservice
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      mongodb:
+        condition: service_started
+    environment:
+      RabbitMq__HostName: rabbitmq
+      RabbitMq__Port: 5672
+      RabbitMq__UserName: guest
+      RabbitMq__Password: guest
+      MongoDb__ConnectionString: mongodb://mongodb:27017
+    ports:
+      - "5001:8080"
+
+  pdfworker:
+    image: medibirp-pdfworker
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      RabbitMq__HostName: rabbitmq
+      RabbitMq__Port: 5672
+      RabbitMq__UserName: guest
+      RabbitMq__Password: guest
 
   userservice:
-    build: ./src/Services/UserService
-    environment:
-      - ASPNETCORE_ENVIRONMENT=Development
-      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=UserDb;User Id=sa;Password=password123;TrustServerCertificate=True
+    image: medibirp-userservice
     depends_on:
       - sqlserver
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=MediBIRP;User Id=sa;Password=YourStrong@Password1;TrustServerCertificate=True"
     ports:
-      - "5001:80"
-
-volumes:
-  sql_data:
+      - "5000:8080"

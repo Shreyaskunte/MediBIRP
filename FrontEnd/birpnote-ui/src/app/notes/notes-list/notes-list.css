@@ -1,0 +1,68 @@
+.notes-container {
+  padding: 2rem 3rem;
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: #2c3e50;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.note-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.note-card:hover {
+  transform: translateY(-4px);
+  transition: all 0.2s ease-in-out;
+}
+
+.note-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+
+.note-content {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.note-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.note-date {
+  font-size: 12px;
+  color: #888;
+}
+
+.view-text {
+  font-size: 13px;
+  color: #2563eb;
+  font-weight: 500;
+}
+
+.loading-text {
+  padding: 2rem;
+  font-size: 16px;
+}

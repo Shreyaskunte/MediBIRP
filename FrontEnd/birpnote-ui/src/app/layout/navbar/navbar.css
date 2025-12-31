@@ -1,0 +1,11 @@
+.navbar {
+  height: 64px;
+}
+
+.nav-link {
+  font-size: 15px;
+}
+
+.btn {
+  border-radius: 20px;
+}

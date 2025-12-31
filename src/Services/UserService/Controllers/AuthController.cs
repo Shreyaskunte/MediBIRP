@@ -10,6 +10,8 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace UserService.Controllers
 {
+    [ApiController]                         
+    [Route("api/users")]                    
     public class AuthController : ControllerBase
     {
         private readonly IUserService _svc;

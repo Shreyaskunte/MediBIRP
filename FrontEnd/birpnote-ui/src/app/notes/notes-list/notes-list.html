@@ -1,0 +1,63 @@
+<div class="container mt-4">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4 p-3 bg-light rounded shadow-sm">
+    <h4 class="mb-0 text-primary">
+      <i class="bi bi-journal-text me-2"></i>
+      My Clinical Notes
+    </h4>
+
+    <a
+      routerLink="/notes/create"
+      class="btn btn-success btn-lg">
+      <i class="bi bi-plus-circle me-1"></i>
+      Create Note
+    </a>
+  </div>
+
+  <!-- Notes Grid -->
+  <div class="row" *ngIf="notes$ | async as notes; else loading">
+
+    <div class="col-md-4 mb-4" *ngFor="let note of notes">
+      <div class="card h-100 shadow-sm note-card">
+
+        <div class="card-body" (click)="openNote(note.id)" style="cursor: pointer;">
+          <h5 class="card-title text-dark">
+            {{ note.title }}
+          </h5>
+
+          <p class="card-text text-muted">
+            {{ note.content | slice:0:120 }}...
+          </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center">
+          <small class="text-muted">
+            <i class="bi bi-calendar-event me-1"></i>
+            {{ note.createdAt | date:'mediumDate' }}
+          </small>
+
+          <a
+            *ngIf="note.pdfPath"
+            [href]="note.pdfPath"
+            target="_blank"
+            class="btn btn-sm btn-outline-primary"
+            (click)="$event.stopPropagation()">
+            <i class="bi bi-file-earmark-pdf"></i>
+            PDF
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<ng-template #loading>
+  <div class="text-center mt-5 text-muted">
+    <div class="spinner-border"></div>
+    <p class="mt-2">Loading notes...</p>
+  </div>
+</ng-template>

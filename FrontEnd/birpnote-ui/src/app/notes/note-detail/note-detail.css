@@ -1,0 +1,39 @@
+.note-detail-container {
+  padding: 3rem;
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.note-detail-card {
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  max-width: 800px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.note-detail-card h2 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.date {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 20px;
+}
+
+.content {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #333;
+}

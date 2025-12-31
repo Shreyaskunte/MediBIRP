@@ -1,0 +1,23 @@
+.hero {
+  height: calc(100vh - 64px);
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  text-align: center;
+  color: white;
+  max-width: 600px;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.features {
+  margin-top: 60px;
+  margin-bottom: 60px;
+}

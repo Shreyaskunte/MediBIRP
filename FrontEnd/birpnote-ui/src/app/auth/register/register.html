@@ -1,0 +1,48 @@
+<div class="auth-page">
+  <div class="auth-card">
+
+    <h2 class="mb-2">Create Account</h2>
+    <p class="text-muted mb-4">
+      Start managing your clinical notes
+    </p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <div class="mb-3">
+        <input
+          type="email"
+          class="form-control form-control-lg"
+          placeholder="Email address"
+          formControlName="email">
+      </div>
+
+      <div class="mb-3">
+        <input
+          type="password"
+          class="form-control form-control-lg"
+          placeholder="Password"
+          formControlName="password">
+      </div>
+
+      <button
+        class="btn btn-success btn-lg w-100"
+        type="submit"
+        [disabled]="registerForm.invalid">
+        Register
+      </button>
+
+    </form>
+
+    <div class="text-danger mt-3 text-center" *ngIf="message">
+      {{ message }}
+    </div>
+
+    <div class="text-center mt-4">
+      <span class="text-muted">Already have an account?</span>
+      <a routerLink="/login" class="ms-1 fw-semibold">
+        Login
+      </a>
+    </div>
+
+  </div>
+</div>
